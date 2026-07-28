@@ -1,0 +1,337 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Product Report{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                Product Performance Report
+
+            </h2>
+
+            <p class="text-muted">
+
+                Product sales and inventory analysis
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Summary -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+
+                        Inventory Value
+
+                    </h6>
+
+                    <h2>
+
+                        ₹{{ "%.2f"|format(inventory_value) }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+
+                        Low Stock Products
+
+                    </h6>
+
+                    <h2>
+
+                        {{ low_stock|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+
+                        Out of Stock
+
+                    </h6>
+
+                    <h2>
+
+                        {{ out_of_stock|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Top Selling -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            Top Selling Products
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>SKU</th>
+
+                        <th>Category</th>
+
+                        <th class="text-end">
+
+                            Units Sold
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for product, sold in top_products %}
+
+                    <tr>
+
+                        <td>{{ product.name }}</td>
+
+                        <td>{{ product.sku }}</td>
+
+                        <td>{{ product.category.name }}</td>
+
+                        <td class="text-end">{{ sold }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="4" class="text-center">
+
+                            No sales data.
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Least Selling -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-warning">
+
+            Least Selling Products
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>SKU</th>
+
+                        <th>Category</th>
+
+                        <th class="text-end">
+
+                            Units Sold
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for product, sold in least_products %}
+
+                    <tr>
+
+                        <td>{{ product.name }}</td>
+
+                        <td>{{ product.sku }}</td>
+
+                        <td>{{ product.category.name }}</td>
+
+                        <td class="text-end">{{ sold }}</td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Category Sales -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-dark text-white">
+
+            Category Performance
+
+        </div>
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>Category</th>
+
+                    <th class="text-end">
+
+                        Units Sold
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for category, sold in category_sales %}
+
+                <tr>
+
+                    <td>{{ category }}</td>
+
+                    <td class="text-end">
+
+                        {{ sold }}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Low Stock -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-danger text-white">
+
+            Low Stock Products
+
+        </div>
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>Product</th>
+
+                    <th>Stock</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for product in low_stock %}
+
+                <tr>
+
+                    <td>{{ product.name }}</td>
+
+                    <td>{{ product.stock }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

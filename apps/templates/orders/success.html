@@ -1,0 +1,173 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Order Successful
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center p-5">
+
+                    <div class="mb-4">
+
+                        <i class="bi bi-check-circle-fill text-success"
+                           style="font-size:5rem;"></i>
+
+                    </div>
+
+                    <h2 class="fw-bold mb-3">
+
+                        Thank You!
+
+                    </h2>
+
+                    <p class="lead text-muted">
+
+                        Your order has been placed successfully.
+
+                    </p>
+
+                    <hr>
+
+                    <div class="row text-start mt-4">
+
+                        <div class="col-md-6 mb-3">
+
+                            <strong>
+                                Order Number
+                            </strong>
+
+                            <br>
+
+                            {{ order.order_number }}
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <strong>
+                                Order Date
+                            </strong>
+
+                            <br>
+
+                            {{ order.created_at.strftime('%d %b %Y %I:%M %p') }}
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <strong>
+                                Payment Method
+                            </strong>
+
+                            <br>
+
+                            {{ order.payment_method.value|title }}
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <strong>
+                                Payment Status
+                            </strong>
+
+                            <br>
+
+                            {% if order.payment_status.value == "paid" %}
+
+                                <span class="badge bg-success">
+                                    Paid
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ order.payment_status.value|title }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <strong>
+                                Order Status
+                            </strong>
+
+                            <br>
+
+                            <span class="badge bg-primary">
+
+                                {{ order.status.value|title }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <strong>
+                                Total Amount
+                            </strong>
+
+                            <br>
+
+                            <strong class="text-success">
+
+                                ₹{{ "%.2f"|format(order.total_amount) }}
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
+
+                        <a href="{{ url_for('orders.detail', order_id=order.id) }}"
+                           class="btn btn-primary">
+
+                            View Order
+
+                        </a>
+
+                        <a href="{{ url_for('orders.history') }}"
+                           class="btn btn-outline-secondary">
+
+                            My Orders
+
+                        </a>
+
+                        <a href="{{ url_for('products.home') }}"
+                           class="btn btn-success">
+
+                            Continue Shopping
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,355 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                Customers
+
+            </h2>
+
+            <p class="text-muted">
+
+                Manage registered customers
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Filters -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row">
+
+                    <div class="col-lg-5 mb-3">
+
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Search name or email..."
+                            value="{{ search or '' }}">
+
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+
+                        <select
+                            name="role"
+                            class="form-select">
+
+                            <option value="">All Roles</option>
+
+                            <option
+                                value="customer"
+                                {% if selected_role=="customer" %}selected{% endif %}>
+
+                                Customer
+
+                            </option>
+
+                            <option
+                                value="admin"
+                                {% if selected_role=="admin" %}selected{% endif %}>
+
+                                Admin
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 mb-3">
+
+                        <select
+                            name="active"
+                            class="form-select">
+
+                            <option value="">All</option>
+
+                            <option
+                                value="1"
+                                {% if selected_active=="1" %}selected{% endif %}>
+
+                                Active
+
+                            </option>
+
+                            <option
+                                value="0"
+                                {% if selected_active=="0" %}selected{% endif %}>
+
+                                Disabled
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 mb-3">
+
+                        <button
+                            class="btn btn-dark w-100">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Users -->
+
+    <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>User</th>
+
+                        <th>Role</th>
+
+                        <th>Orders</th>
+
+                        <th>Joined</th>
+
+                        <th>Status</th>
+
+                        <th class="text-center">
+
+                            Action
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for user in users %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+
+                            {{ user.full_name }}
+
+                        </strong>
+
+                        <br>
+
+                        <small class="text-muted">
+
+                            {{ user.email }}
+
+                        </small>
+
+                    </td>
+
+                    <td>
+
+                        {% if user.role.value=="admin" %}
+
+                        <span class="badge bg-danger">
+
+                            Admin
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-primary">
+
+                            Customer
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ user.orders|length }}
+
+                    </td>
+
+                    <td>
+
+                        {{ user.created_at.strftime("%d %b %Y") }}
+
+                    </td>
+
+                    <td>
+
+                        {% if user.is_active %}
+
+                        <span class="badge bg-success">
+
+                            Active
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            Disabled
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <a
+                            href="{{ url_for('admin.user_detail', user_id=user.id) }}"
+                            class="btn btn-sm btn-dark">
+
+                            View
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="text-center py-5">
+
+                        No users found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+
+    {% if pagination.pages > 1 %}
+
+    <nav class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            {% if pagination.has_prev %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="{{ url_for('admin.users',
+                        page=pagination.prev_num,
+                        search=search,
+                        role=selected_role,
+                        active=selected_active) }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            {% for page in pagination.iter_pages() %}
+
+                {% if page %}
+
+                <li class="page-item {% if page==pagination.page %}active{% endif %}">
+
+                    <a
+                        class="page-link"
+                        href="{{ url_for('admin.users',
+                            page=page,
+                            search=search,
+                            role=selected_role,
+                            active=selected_active) }}">
+
+                        {{ page }}
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if pagination.has_next %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="{{ url_for('admin.users',
+                        page=pagination.next_num,
+                        search=search,
+                        role=selected_role,
+                        active=selected_active) }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

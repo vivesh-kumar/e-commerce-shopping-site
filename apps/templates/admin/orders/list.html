@@ -1,0 +1,423 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Orders
+            </h2>
+
+            <p class="text-muted">
+                Manage customer orders
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Filters -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form method="GET">
+
+                <div class="row">
+
+                    <div class="col-lg-4 mb-3">
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="search"
+                            placeholder="Order Number / Customer"
+                            value="{{ search or '' }}">
+
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+
+                        <select
+                            class="form-select"
+                            name="status">
+
+                            <option value="">
+                                All Status
+                            </option>
+
+                            {% for status in statuses %}
+
+                            <option
+                                value="{{ status.value }}"
+                                {% if selected_status==status.value %}
+                                selected
+                                {% endif %}>
+
+                                {{ status.name.replace("_"," ").title() }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+
+                        <select
+                            class="form-select"
+                            name="payment_status">
+
+                            <option value="">
+                                All Payments
+                            </option>
+
+                            {% for payment in payment_statuses %}
+
+                            <option
+                                value="{{ payment.value }}"
+                                {% if selected_payment==payment.value %}
+                                selected
+                                {% endif %}>
+
+                                {{ payment.name.title() }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 mb-3">
+
+                        <button
+                            class="btn btn-dark w-100">
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Orders Table -->
+
+    <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Order</th>
+
+                        <th>Customer</th>
+
+                        <th>Date</th>
+
+                        <th>Total</th>
+
+                        <th>Status</th>
+
+                        <th>Payment</th>
+
+                        <th class="text-center">
+
+                            Actions
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>
+
+                            <strong>
+
+                                {{ order.order_number }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                {{ order.user.full_name }}
+
+                            </strong>
+
+                            <br>
+
+                            <small class="text-muted">
+
+                                {{ order.user.email }}
+
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            {{ order.created_at.strftime("%d %b %Y") }}
+
+                            <br>
+
+                            <small class="text-muted">
+
+                                {{ order.created_at.strftime("%I:%M %p") }}
+
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                ₹{{ "%.2f"|format(order.total_amount) }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {% if order.status.value=="pending" %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Pending
+
+                            </span>
+
+                            {% elif order.status.value=="confirmed" %}
+
+                            <span class="badge bg-info">
+
+                                Confirmed
+
+                            </span>
+
+                            {% elif order.status.value=="processing" %}
+
+                            <span class="badge bg-primary">
+
+                                Processing
+
+                            </span>
+
+                            {% elif order.status.value=="shipped" %}
+
+                            <span class="badge bg-secondary">
+
+                                Shipped
+
+                            </span>
+
+                            {% elif order.status.value=="delivered" %}
+
+                            <span class="badge bg-success">
+
+                                Delivered
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-danger">
+
+                                Cancelled
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if order.payment_status.value=="paid" %}
+
+                            <span class="badge bg-success">
+
+                                Paid
+
+                            </span>
+
+                            {% elif order.payment_status.value=="pending" %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Pending
+
+                            </span>
+
+                            {% elif order.payment_status.value=="failed" %}
+
+                            <span class="badge bg-danger">
+
+                                Failed
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-secondary">
+
+                                Refunded
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <a
+                                href="{{ url_for('admin.order_detail', order_id=order.id) }}"
+                                class="btn btn-sm btn-dark">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="text-center py-5">
+
+                            No orders found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+
+    {% if pagination.pages > 1 %}
+
+    <nav class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            {% if pagination.has_prev %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="{{ url_for('admin.orders',
+                        page=pagination.prev_num,
+                        search=search,
+                        status=selected_status,
+                        payment_status=selected_payment) }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+            {% for page in pagination.iter_pages() %}
+
+                {% if page %}
+
+                <li class="page-item {% if page==pagination.page %}active{% endif %}">
+
+                    <a
+                        class="page-link"
+                        href="{{ url_for('admin.orders',
+                            page=page,
+                            search=search,
+                            status=selected_status,
+                            payment_status=selected_payment) }}">
+
+                        {{ page }}
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if pagination.has_next %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="{{ url_for('admin.orders',
+                        page=pagination.next_num,
+                        search=search,
+                        status=selected_status,
+                        payment_status=selected_payment) }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

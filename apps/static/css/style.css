@@ -1,0 +1,262 @@
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+main {
+
+    flex: 1;
+
+}
+.category-card{
+
+    transition:.3s;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+}
+
+.category-card img{
+
+    transition:.4s;
+
+}
+
+.category-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12)!important;
+
+}
+
+.category-card:hover img{
+
+    transform:scale(1.08);
+
+}
+.product-card{
+
+    transition:.35s;
+
+    border-radius:15px;
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12)!important;
+
+}
+
+.product-image{
+
+    height:320px;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.product-card:hover .product-image{
+
+    transform:scale(1.08);
+
+}
+
+.product-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    opacity:0;
+
+    background:rgba(0,0,0,.25);
+
+    transition:.3s;
+
+}
+
+.product-card:hover .product-overlay{
+
+    opacity:1;
+
+}
+
+.product-overlay .btn{
+
+    width:45px;
+
+    height:45px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.service-card{
+
+    transition:.35s;
+
+    border-radius:18px;
+
+}
+
+.service-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12)!important;
+
+}
+
+.service-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#f8f9fa;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:40px;
+
+    transition:.35s;
+
+}
+
+.service-card:hover .service-icon{
+
+    background:#212529;
+
+    color:#fff;
+
+    transform:rotateY(180deg);
+
+}
+
+.service-card h5{
+
+    font-weight:600;
+
+}
+
+.brand-card{
+
+    border-radius:15px;
+
+    transition:.35s;
+
+    height:180px;
+
+}
+
+.brand-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12)!important;
+
+}
+
+.brand-logo{
+
+    height:80px;
+
+    object-fit:contain;
+
+    transition:.35s;
+
+}
+
+.brand-card:hover .brand-logo{
+
+    transform:scale(1.1);
+
+}
+.carousel-item{
+
+    transition:.6s;
+
+}
+
+.carousel-item .card{
+
+    border-radius:25px;
+
+}
+
+.carousel-item img{
+
+    object-fit:cover;
+
+    border:5px solid #f8f9fa;
+
+}
+
+.carousel-control-prev,
+
+.carousel-control-next{
+
+    width:5%;
+
+}
+
+.offer-banner{
+
+    background:linear-gradient(
+        135deg,
+        #fff8f8,
+        #f8f9fa
+    );
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.offer-image{
+
+    max-height:400px;
+
+    object-fit:contain;
+
+    transition:.4s;
+
+}
+
+.offer-banner:hover .offer-image{
+
+    transform:scale(1.05);
+
+}

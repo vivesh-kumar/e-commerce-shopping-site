@@ -1,0 +1,245 @@
+{% extends "admin/layout.html" %} {% block title %} Reports Dashboard {%
+endblock %} {% block content %}
+
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Reports Dashboard</h2>
+
+      <p class="text-muted">Sales, revenue and business analytics</p>
+    </div>
+  </div>
+
+  <!-- Revenue Cards -->
+
+  <div class="row">
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="card shadow border-0">
+        <div class="card-body">
+          <h6 class="text-muted">Today's Sales</h6>
+
+          <h3 class="fw-bold">₹{{ "%.2f"|format(stats.today_sales) }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="card shadow border-0">
+        <div class="card-body">
+          <h6 class="text-muted">Monthly Sales</h6>
+
+          <h3 class="fw-bold">₹{{ "%.2f"|format(stats.month_sales) }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="card shadow border-0">
+        <div class="card-body">
+          <h6 class="text-muted">Yearly Sales</h6>
+
+          <h3 class="fw-bold">₹{{ "%.2f"|format(stats.year_sales) }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="card shadow border-0 bg-dark text-white">
+        <div class="card-body">
+          <h6>Total Revenue</h6>
+
+          <h3 class="fw-bold">₹{{ "%.2f"|format(stats.revenue) }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders -->
+
+  <div class="row">
+    <div class="col-lg-3 mb-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h6>Total Orders</h6>
+
+          <h2>{{ stats.orders }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 mb-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h6>Pending</h6>
+
+          <h2 class="text-warning">{{ stats.pending }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 mb-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h6>Delivered</h6>
+
+          <h2 class="text-success">{{ stats.delivered }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-3 mb-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h6>Cancelled</h6>
+
+          <h2 class="text-danger">{{ stats.cancelled }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+
+  <div class="row">
+    <div class="col-lg-8 mb-4">
+      <div class="card shadow">
+        <div class="card-header">Monthly Revenue</div>
+
+        <div class="card-body">
+          <canvas id="salesChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow">
+        <div class="card-header">Orders</div>
+
+        <div class="card-body">
+          <canvas id="orderChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Porduct cart -->
+  <div class="row">
+    <div class="col-lg-6">
+      <div class="card shadow">
+        <div class="card-header">Top Selling Products</div>
+
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Product</th>
+
+              <th class="text-end">Sold</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for product in top_products %}
+
+            <tr>
+              <td>{{ product.product_name }}</td>
+
+              <td class="text-end">{{ product.sold }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+              <td colspan="2" class="text-center">No sales yet.</td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Summary -->
+
+  <div class="row">
+    <div class="col-lg-4 mb-4">
+      <div class="card shadow">
+        <div class="card-body text-center">
+          <h6>Paid Orders</h6>
+
+          <h1 class="text-success">{{ stats.paid }}</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+  const salesChart=new Chart(
+
+  document.getElementById("salesChart"),
+
+  {
+
+  type:"line",
+
+  data:{
+
+  labels:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+
+  datasets:[{
+
+  label:"Monthly Revenue",
+
+  data: {{ monthly_sales | tojson }},
+
+  fill:false,
+
+  borderWidth:3,
+  tension:.3
+
+  }]
+
+  }
+
+  }
+
+  );
+
+  const orderChart=new Chart(
+
+  document.getElementById("orderChart"),
+
+  {
+
+  type:"doughnut",
+
+  data:{
+
+  labels:["Delivered","Pending","Cancelled"],
+
+  datasets:[{
+
+  data:[
+
+  {{ stats.delivered }},
+
+  {{ stats.pending }},
+
+  {{ stats.cancelled }}
+
+  ]
+
+  }]
+
+  }
+
+  }
+
+  );
+</script>
+
+{% endblock %}

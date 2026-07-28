@@ -1,0 +1,189 @@
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-5">
+
+            <div>
+
+                <h2 class="fw-bold">
+
+                    New Arrivals
+
+                </h2>
+
+                <p class="text-muted">
+
+                    Fresh arrivals that just landed in our store.
+
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('products.shop') }}"
+                class="btn btn-outline-dark">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="row g-4">
+
+            {% for product in new_arrivals %}
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow-sm product-card h-100">
+
+                    <div class="position-relative overflow-hidden">
+
+                        {% if product.images %}
+
+                        <img
+                            src="{{ url_for('static', filename=product.images[0].image_url) }}"
+                            class="card-img-top product-image">
+
+                        {% else %}
+
+                        <img
+                            src="{{ url_for('static', filename='images/no-image.png') }}"
+                            class="card-img-top product-image">
+
+                        {% endif %}
+
+                        <span
+                            class="badge bg-success position-absolute top-0 start-0 m-3">
+
+                            NEW
+
+                        </span>
+
+                        {% if product.discount_price %}
+
+                        <span
+                            class="badge bg-danger position-absolute top-0 end-0 m-3">
+
+                            SALE
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <small class="text-muted">
+
+                            {{ product.category.name }}
+
+                        </small>
+
+                        <h5 class="mt-2">
+
+                            <a
+                                href="{{ url_for('products.product_detail', slug=product.slug) }}"
+                                class="text-decoration-none text-dark">
+
+                                {{ product.name }}
+
+                            </a>
+
+                        </h5>
+
+                        <!-- Rating -->
+
+                        <div class="d-flex align-items-center mb-2">
+
+                            <div class="me-2">
+
+                                {% for i in range(5) %}
+
+                                    {% if i < product.average_rating|int %}
+
+                                        <i class="bi bi-star-fill text-warning"></i>
+
+                                    {% else %}
+
+                                        <i class="bi bi-star text-warning"></i>
+
+                                    {% endif %}
+
+                                {% endfor %}
+
+                            </div>
+
+                            <small class="text-muted">
+
+                                {{ "%.1f"|format(product.average_rating) }}
+
+                                ({{ product.reviews|length }})
+
+                            </small>
+
+                        </div>
+
+                        {% if product.discount_price %}
+
+                        <div>
+
+                            <span class="fw-bold fs-5">
+
+                                ₹{{ product.discount_price }}
+
+                            </span>
+
+                            <span class="text-decoration-line-through text-muted">
+
+                                ₹{{ product.price }}
+
+                            </span>
+
+                        </div>
+
+                        {% else %}
+
+                        <div>
+
+                            <span class="fw-bold fs-5">
+
+                                ₹{{ product.price }}
+
+                            </span>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+
+                        <div class="d-grid">
+
+                            <a
+                                href="{{ url_for('products.product_detail', slug=product.slug) }}"
+                                class="btn btn-dark">
+
+                                View Product
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>

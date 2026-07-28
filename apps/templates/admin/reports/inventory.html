@@ -1,0 +1,177 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Inventory Report{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="mb-4">
+
+Inventory Report
+
+</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<h6>Total Products</h6>
+
+<h2>{{ summary.total_products }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<h6>Inventory Value</h6>
+
+<h2>
+
+₹{{ "%.2f"|format(summary.inventory_value) }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<h6>Low Stock</h6>
+
+<h2>{{ summary.low_stock }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<h6>Out Of Stock</h6>
+
+<h2>{{ summary.out_of_stock }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-warning">
+
+Low Stock Products
+
+</div>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>SKU</th>
+
+<th>Product</th>
+
+<th>Stock</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for product in low_stock %}
+
+<tr>
+
+<td>{{ product.sku }}</td>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.stock }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+Out of Stock Products
+
+</div>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>SKU</th>
+
+<th>Product</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for product in out_of_stock %}
+
+<tr>
+
+<td>{{ product.sku }}</td>
+
+<td>{{ product.name }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

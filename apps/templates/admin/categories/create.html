@@ -1,0 +1,55 @@
+{% extends "admin/layout.html" %} {% block title %}Create Category{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <h4 class="mb-0">Add Category</h4>
+        </div>
+
+        <div class="card-body">
+          <form  method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+              {{ form.name.label(class="form-label") }} {{
+              form.name(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+              {{ form.slug.label(class="form-label") }} {{
+              form.slug(class="form-control") }}
+            </div>
+
+            <div class="mb-3">
+              {{ form.description.label(class="form-label") }} {{
+              form.description(class="form-control", rows=4) }}
+            </div>
+            <div class="mb-3">
+              {{ form.image.label(class="form-label") }} {{
+              form.image(class="form-control") }}
+            </div>
+
+            <div class="form-check mb-4">
+              {{ form.is_active(class="form-check-input") }} {{
+              form.is_active.label(class="form-check-label") }}
+            </div>
+
+            <button class="btn btn-dark">Create Category</button>
+
+            <a
+              href="{{ url_for('admin.categories') }}"
+              class="btn btn-outline-secondary"
+            >
+              Cancel
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

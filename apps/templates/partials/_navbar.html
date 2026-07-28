@@ -1,0 +1,263 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- ================= Logo ================= -->
+
+    <a class="navbar-brand fw-bold fs-3" href="{{ url_for('products.home') }}">
+      <i class="bi bi-bag-fill"></i>
+
+      FashionStore
+    </a>
+
+    <!-- Mobile Toggle -->
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbar"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbar">
+      <!-- ================= Left Menu ================= -->
+
+      <ul class="navbar-nav ms-4">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('products.home') }}"> Home </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{url_for('products.shop')}}"> Shop </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            data-bs-toggle="dropdown"
+          >
+            Categories
+          </a>
+
+          <ul class="dropdown-menu shadow">
+            {% for category in categories %}
+
+            <li>
+              <a class="dropdown-item" href="#"> {{ category.name }} </a>
+            </li>
+
+            {% endfor %}
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#"> New Arrival </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#"> Deals </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#"> Contact </a>
+        </li>
+      </ul>
+
+      <!-- ================= Search ================= -->
+
+      <form
+        class="d-flex mx-auto"
+        style="max-width: 500px; width: 100%"
+        method="GET"
+        action="#"
+      >
+        <input
+          class="form-control"
+          type="search"
+          name="q"
+          placeholder="Search products..."
+        />
+
+        <button class="btn btn-dark ms-2">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+
+      <!-- ================= Right Menu ================= -->
+
+      <ul class="navbar-nav align-items-center">
+        <!-- Wishlist -->
+
+        <li class="nav-item me-3">
+          <a class="nav-link" href="#">
+            <i class="bi bi-heart fs-5"></i>
+          </a>
+        </li>
+
+        <!-- Cart -->
+
+        <li class="nav-item me-3">
+          <a
+            class="nav-link position-relative"
+            href="{{ url_for('cart.view_cart') }}"
+          >
+            <i class="bi bi-cart3 fs-5"></i>
+
+            {% if current_user.is_authenticated %}
+
+            <span
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            >
+              {{ cart_count or 0 }}
+            </span>
+
+            {% endif %}
+          </a>
+        </li>
+
+        {% if current_user.is_authenticated %}
+
+        <!-- ================= Admin Dropdown ================= -->
+
+        {% if current_user.is_admin() %}
+
+        <li class="nav-item dropdown me-2">
+          <a
+            class="btn btn-danger dropdown-toggle"
+            href="#"
+            data-bs-toggle="dropdown"
+          >
+            <i class="bi bi-speedometer2 me-1"></i>
+
+            Admin
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li>
+              <a class="dropdown-item" href="{{ url_for('admin.dashboard') }}">
+                <i class="bi bi-speedometer2 me-2"></i>
+
+               Go to Admin Panel
+              </a>
+            </li>
+
+            
+            <!--=========================Report=================================-->
+            <li><hr class="dropdown-divider" /></li>
+
+            <li>
+              <h6 class="dropdown-header">Reports</h6>
+            </li>
+
+            <li>
+              <a
+                class="dropdown-item"
+                href="{{ url_for('reports.dashboard') }}"
+              >
+                Dashboard
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="{{ url_for('reports.sales') }}">
+                Sales Report
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="{{ url_for('reports.products') }}">
+                Product Report
+              </a>
+            </li>
+
+            <li>
+              <a
+                class="dropdown-item"
+                href="{{ url_for('reports.inventory') }}"
+              >
+                Inventory Report
+              </a>
+            </li>
+
+            <li>
+              <a
+                class="dropdown-item"
+                href="{{ url_for('reports.customers') }}"
+              >
+                Customer Report
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        {% endif %}
+
+        <!-- ================= User Dropdown ================= -->
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            data-bs-toggle="dropdown"
+          >
+            <i class="bi bi-person-circle"></i>
+
+            {{ current_user.first_name }}
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li>
+              <a class="dropdown-item" href="#"> My Profile </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="{{ url_for('orders.my_orders') }}">
+                My Orders
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="{{ url_for('cart.view_cart') }}">
+                My Cart
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="#"> Wishlist </a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li>
+              <a
+                class="dropdown-item text-danger"
+                href="{{ url_for('auth.logout') }}"
+              >
+                Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        {% else %}
+
+        <!-- ================= Guest ================= -->
+
+        <li class="nav-item me-2">
+          <a class="btn btn-outline-dark" href="{{ url_for('auth.login') }}">
+            Login
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-dark" href="{{ url_for('auth.register') }}">
+            Register
+          </a>
+        </li>
+
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

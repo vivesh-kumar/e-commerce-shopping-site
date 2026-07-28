@@ -1,0 +1,142 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Create Coupon{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-sm">
+
+<div class="card-header">
+
+<h4>Create Coupon</h4>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{{ form.hidden_tag() }}
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+{{ form.code.label(class="form-label") }}
+
+{{ form.code(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.discount_type.label(class="form-label") }}
+
+{{ form.discount_type(class="form-select") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.discount_value.label(class="form-label") }}
+
+{{ form.discount_value(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.minimum_order_amount.label(class="form-label") }}
+
+{{ form.minimum_order_amount(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.maximum_discount.label(class="form-label") }}
+
+{{ form.maximum_discount(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.usage_limit.label(class="form-label") }}
+
+{{ form.usage_limit(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.per_user_limit.label(class="form-label") }}
+
+{{ form.per_user_limit(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.starts_at.label(class="form-label") }}
+
+{{ form.starts_at(class="form-control") }}
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+{{ form.expires_at.label(class="form-label") }}
+
+{{ form.expires_at(class="form-control") }}
+
+</div>
+
+<div class="col-12">
+
+<div class="form-check">
+
+{{ form.is_active(class="form-check-input") }}
+
+{{ form.is_active.label(class="form-check-label") }}
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<button class="btn btn-dark">
+
+Save Coupon
+
+</button>
+
+<a href="{{ url_for('admin.coupons') }}"
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

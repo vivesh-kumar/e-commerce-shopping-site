@@ -1,0 +1,365 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Create Account
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5 bg-light min-vh-100 d-flex align-items-center">
+
+    <div class="container">
+
+        <div class="row shadow rounded overflow-hidden bg-white">
+
+            <!-- Left Banner -->
+
+            <div class="col-lg-6 d-none d-lg-flex p-0">
+
+                <div
+                    class="w-100 d-flex flex-column justify-content-center align-items-center text-white"
+                    style="
+                        background:
+                        linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+                        url('{{ url_for('static', filename='images/auth/register-banner.jpg') }}')
+                        center center/cover;
+                        min-height:700px;
+                    "
+                >
+
+                    <h1 class="display-5 fw-bold">
+
+                        Join Our Store
+
+                    </h1>
+
+                    <p class="lead text-center px-5">
+
+                        Create your account and enjoy exclusive fashion,
+                        premium apparel and member-only offers.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Register Form -->
+
+            <div class="col-lg-6">
+
+                <div class="p-5">
+
+                    <div class="text-center mb-4">
+
+                        <h2 class="fw-bold">
+
+                            Create Account
+
+                        </h2>
+
+                        <p class="text-muted">
+
+                            Register to start shopping
+
+                        </p>
+
+                    </div>
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    {% for category,message in messages %}
+
+                    <div class="alert alert-{{ category }}">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+                    {% endif %}
+                    {% endwith %}
+
+                    <form method="POST">
+
+                        {{ form.hidden_tag() }}
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                {{ form.first_name.label(class="form-label") }}
+
+                                {{ form.first_name(
+                                    class="form-control",
+                                    placeholder="First Name"
+                                ) }}
+
+                                {% for error in form.first_name.errors %}
+                                <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                {{ form.last_name.label(class="form-label") }}
+
+                                {{ form.last_name(
+                                    class="form-control",
+                                    placeholder="Last Name"
+                                ) }}
+
+                                {% for error in form.last_name.errors %}
+                                <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            {{ form.email.label(class="form-label") }}
+
+                            {{ form.email(
+                                class="form-control",
+                                placeholder="Email Address"
+                            ) }}
+
+                            {% for error in form.email.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            {{ form.phone.label(class="form-label") }}
+
+                            {{ form.phone(
+                                class="form-control",
+                                placeholder="Mobile Number"
+                            ) }}
+
+                            {% for error in form.phone.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            {{ form.password.label(class="form-label") }}
+
+                            <div class="input-group">
+
+                                {{ form.password(
+                                    class="form-control",
+                                    id="password",
+                                    placeholder="Password"
+                                ) }}
+
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    id="togglePassword">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="progress mt-2" style="height:6px;">
+
+                                <div
+                                    id="strengthBar"
+                                    class="progress-bar"
+                                    role="progressbar"
+                                    style="width:0%;">
+
+                                </div>
+
+                            </div>
+
+                            <small id="strengthText" class="text-muted">
+
+                                Password Strength
+
+                            </small>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            {{ form.confirm_password.label(class="form-label") }}
+
+                            <div class="input-group">
+
+                                {{ form.confirm_password(
+                                    class="form-control",
+                                    id="confirmPassword",
+                                    placeholder="Confirm Password"
+                                ) }}
+
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    id="toggleConfirm">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-check mb-4">
+
+                            {{ form.accept_terms(
+                                class="form-check-input"
+                            ) }}
+
+                            {{ form.accept_terms.label(
+                                class="form-check-label"
+                            ) }}
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            {{ form.submit(
+                                class="btn btn-dark btn-lg"
+                            ) }}
+
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="d-grid gap-2">
+
+                        <button class="btn btn-outline-danger">
+
+                            <i class="bi bi-google"></i>
+
+                            Sign Up with Google
+
+                        </button>
+
+                        <button class="btn btn-outline-primary">
+
+                            <i class="bi bi-facebook"></i>
+
+                            Sign Up with Facebook
+
+                        </button>
+
+                    </div>
+
+                    <div class="text-center mt-4">
+
+                        Already have an account?
+
+                        <a
+                            href="{{ url_for('auth.login') }}"
+                            class="fw-bold text-decoration-none">
+
+                            Login
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+function toggle(id, btn){
+
+    const input=document.getElementById(id);
+
+    if(input.type==="password"){
+
+        input.type="text";
+
+        btn.innerHTML='<i class="bi bi-eye-slash"></i>';
+
+    }else{
+
+        input.type="password";
+
+        btn.innerHTML='<i class="bi bi-eye"></i>';
+
+    }
+
+}
+
+document.getElementById("togglePassword").onclick=function(){
+
+    toggle("password",this);
+
+}
+
+document.getElementById("toggleConfirm").onclick=function(){
+
+    toggle("confirmPassword",this);
+
+}
+
+const password=document.getElementById("password");
+
+const bar=document.getElementById("strengthBar");
+
+const text=document.getElementById("strengthText");
+
+password.addEventListener("keyup",()=>{
+
+    let score=0;
+
+    const value=password.value;
+
+    if(value.length>=8) score++;
+
+    if(/[A-Z]/.test(value)) score++;
+
+    if(/[0-9]/.test(value)) score++;
+
+    if(/[^A-Za-z0-9]/.test(value)) score++;
+
+    const widths=["0%","25%","50%","75%","100%"];
+
+    const labels=[
+
+        "Very Weak",
+
+        "Weak",
+
+        "Medium",
+
+        "Strong",
+
+        "Excellent"
+
+    ];
+
+    bar.style.width=widths[score];
+
+    text.innerHTML="Password Strength : "+labels[score];
+
+});
+
+</script>
+
+{% endblock %}

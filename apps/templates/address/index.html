@@ -1,0 +1,67 @@
+{% extends "layouts/base.html" %} {% block title %} My Addresses {% endblock %}
+{% block content %}
+
+<div class="container py-5">
+  <div class="d-flex justify-content-between mb-4">
+    <h2>My Addresses</h2>
+
+    <a href="/address/add" class="btn btn-primary"> Add Address </a>
+  </div>
+
+  {% if addresses %} {% for address in addresses %}
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5>
+        {{ address.full_name }} {% if address.is_default %}
+
+        <span class="badge bg-success"> Default </span>
+
+        {% endif %}
+      </h5>
+
+      <p>
+        {{ address.address_line_1 }} {% if address.address_line_2 %} {{
+        address.address_line_2 }}, {% endif %} {{ address.city }}, {{
+        address.state }}, {{ address.country }} - {{ address.postal_code }}
+      </p>
+
+      <p>{{ address.phone }}</p>
+
+      <a
+        class="btn btn-warning btn-sm"
+        href="{{ url_for('address.edit_address',address_id=address.id) }}"
+      >
+        Edit
+      </a>
+
+      <form
+        action="{{ url_for('address.delete_address',address_id=address.id) }}"
+        method="POST"
+        class="d-inline"
+      >
+        <button class="btn btn-danger btn-sm">Delete</button>
+      </form>
+
+      {% if not address.is_default %}
+
+      <form
+        action="{{ url_for('address.set_default',address_id=address.id) }}"
+        method="POST"
+        class="d-inline"
+      >
+        <button class="btn btn-success btn-sm">Make Default</button>
+      </form>
+
+      {% endif %}
+    </div>
+  </div>
+
+  {% endfor %} {% else %}
+
+  <div class="alert alert-warning">No addresses found.</div>
+
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,366 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Customer Details{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Customer Details
+
+        </h2>
+
+        <a href="{{ url_for('admin.users') }}"
+           class="btn btn-secondary">
+
+            Back
+
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Customer Information -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+
+                    <h5 class="mb-0">
+
+                        Profile
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <img src="{{ url_for('static', filename='images/default-user.png') }}"
+                         width="120"
+                         class="rounded-circle mb-3">
+
+                    <h4>
+
+                        {{ user.full_name }}
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        {{ user.email }}
+
+                    </p>
+
+                    <p>
+
+                        {{ user.phone or "-" }}
+
+                    </p>
+
+                    {% if user.is_active %}
+
+                    <span class="badge bg-success">
+
+                        Active
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-danger">
+
+                        Disabled
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    Statistics
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+
+                            <th>Total Orders</th>
+
+                            <td>
+
+                                {{ user.orders|length }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Spent</th>
+
+                            <td>
+
+                                ₹{{ "%.2f"|format(total_spent) }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Joined</th>
+
+                            <td>
+
+                                {{ user.created_at.strftime("%d %b %Y") }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Role</th>
+
+                            <td>
+
+                                {{ user.role.value.title() }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Activate / Deactivate -->
+
+            <div class="mt-3">
+
+                {% if user.is_active %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('admin.deactivate_user', user_id=user.id) }}">
+
+                    <button class="btn btn-danger w-100">
+
+                        Deactivate Account
+
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('admin.activate_user', user_id=user.id) }}">
+
+                    <button class="btn btn-success w-100">
+
+                        Activate Account
+
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="col-lg-8">
+
+            <!-- Addresses -->
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+
+                    Shipping Addresses
+
+                </div>
+
+                <div class="card-body">
+
+                    {% for address in user.addresses %}
+
+                    <div class="border rounded p-3 mb-3">
+
+                        <strong>
+
+                            {{ address.full_name }}
+
+                        </strong>
+
+                        <br>
+
+                        {{ address.address_line1 }}
+
+                        {% if address.address_line2 %}
+
+                        <br>
+
+                        {{ address.address_line2 }}
+
+                        {% endif %}
+
+                        <br>
+
+                        {{ address.city }},
+
+                        {{ address.state }}
+
+                        {{ address.postal_code }}
+
+                        <br>
+
+                        {{ address.country }}
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="text-muted">
+
+                        No addresses available.
+
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- Orders -->
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    Recent Orders
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Order</th>
+
+                            <th>Date</th>
+
+                            <th>Total</th>
+
+                            <th>Status</th>
+
+                            <th></th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% for order in user.orders %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ order.order_number }}
+
+                            </td>
+
+                            <td>
+
+                                {{ order.created_at.strftime("%d %b %Y") }}
+
+                            </td>
+
+                            <td>
+
+                                ₹{{ "%.2f"|format(order.total_amount) }}
+
+                            </td>
+
+                            <td>
+
+                                {{ order.status.value.title() }}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{{ url_for('admin.order_detail', order_id=order.id) }}"
+                                   class="btn btn-sm btn-dark">
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="5"
+                                class="text-center">
+
+                                No orders.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Customer Report{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h2 class="mb-4">
+
+Customer Report
+
+</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h6>Total Customers</h6>
+
+<h2>{{ total_customers }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card">
+
+<div class="card-body">
+
+<h6>Average Order Value</h6>
+
+<h2>₹{{ "%.2f"|format(average_order) }}</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header">
+
+Top Spending Customers
+
+</div>
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th class="text-end">
+
+Total Spent
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for user, spent in top_customers %}
+
+<tr>
+
+<td>{{ user.full_name }}</td>
+
+<td>{{ user.email }}</td>
+
+<td class="text-end">
+
+₹{{ "%.2f"|format(spent) }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="card shadow mt-4">
+
+<div class="card-header">
+
+Newest Customers
+
+</div>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Joined</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for user in new_customers %}
+
+<tr>
+
+<td>{{ user.full_name }}</td>
+
+<td>{{ user.email }}</td>
+
+<td>{{ user.created_at.strftime("%d %b %Y") }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends "layouts/base.html" %} {% block title %}{{ product.name }}{% endblock
+%} {% block content %}
+
+<div class="container py-5">
+  <div class="row">
+    <!-- Images -->
+    <div class="col-md-6">
+      {% if product.images %}
+
+      <img
+        id="main-image"
+        src="{{ url_for('static', filename=product.images[0].image_url) }}"
+        class="img-fluid rounded shadow w-100"
+      />
+
+      <div class="row mt-3">
+        {% for image in product.images %}
+
+        <div class="col-3">
+          <img
+            src="{{ url_for('static', filename=image.image_url) }}"
+            class="img-thumbnail thumbnail"
+            style="cursor: pointer"
+            onclick="changeImage(this)"
+          />
+        </div>
+
+        {% endfor %}
+      </div>
+
+      {% else %}
+
+      <img
+        src="{{ url_for('static', filename='images/no-image.png') }}"
+        class="img-fluid"
+      />
+
+      {% endif %}
+    </div>
+
+    <!-- Product Information -->
+    <div class="col-lg-6">
+      <h2 class="fw-bold mb-2">{{ product.name }}</h2>
+
+      <p class="text-muted mb-2">SKU : {{ product.sku }}</p>
+
+      <p class="mb-3">
+        Category :
+
+        <strong> {{ product.category.name }} </strong>
+      </p>
+
+      {% if product.discount_price %}
+
+      <div class="mb-3">
+        <span id="variant-price" class="fs-2 text-danger fw-bold">
+          ₹{{ product.discount_price }}
+        </span>
+
+        <span class="text-decoration-line-through text-muted ms-2">
+          ₹{{ product.price }}
+        </span>
+      </div>
+
+      {% else %}
+
+      <div class="mb-3">
+        <span id="variant-price" class="fs-2 fw-bold">
+          ₹{{ product.price }}
+        </span>
+      </div>
+
+      {% endif %}
+
+      <p>{{ product.description }}</p>
+
+      <hr />
+
+      <form
+        method="POST"
+        action="{{ url_for('cart.add_to_cart',product_id=product.id) }}"
+      >
+         <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+        <input type="hidden" name="variant_id" id="variant-id" />
+
+        <!-- Colour -->
+
+        <div class="mb-3">
+          <label class="form-label fw-bold"> Colour </label>
+
+          <select class="form-select" id="colour">
+            {% for colour in colour_map.keys() %}
+
+            <option value="{{ colour }}">{{ colour }}</option>
+
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Size -->
+
+        <div class="mb-3">
+          <label class="form-label fw-bold"> Size </label>
+
+          <select class="form-select" id="size"></select>
+        </div>
+
+        <!-- Stock -->
+
+        <div class="mb-3">
+          <strong> Availability : </strong>
+
+          <span id="variant-stock" class="badge bg-success"> - </span>
+        </div>
+
+        <!-- Quantity -->
+
+        <div class="mb-4">
+          <label class="form-label"> Quantity </label>
+
+          <input
+            class="form-control"
+            type="number"
+            name="quantity"
+            id="quantity"
+            value="1"
+            min="1"
+          />
+        </div>
+
+        <div class="d-flex gap-2">
+          <button id="cart-btn" class="btn btn-primary btn-lg">
+            <i class="bi bi-cart-plus"></i>
+
+            Add To Cart
+          </button>
+
+          <a
+            href="{{ url_for('wishlist.add', product_id=product.id) }}"
+            class="btn btn-outline-danger btn-lg"
+          >
+            <i class="bi bi-heart"></i>
+
+            Wishlist
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <hr class="my-5" />
+
+  <h3>Description</h3>
+
+  <p>{{ product.description }}</p>
+
+  <hr />
+
+  <h3>Reviews</h3>
+
+  {% if product.reviews %} {% for review in product.reviews %}
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <strong> {{ review.user.full_name }} </strong>
+
+      <br />
+
+      Rating : {{ review.rating }}/5
+
+      <hr />
+
+      {{ review.comment }}
+    </div>
+  </div>
+
+  {% endfor %} {% else %}
+
+  <div class="alert alert-secondary">No reviews yet.</div>
+
+  {% endif %}
+
+  <hr />
+
+  <h3>You May Also Like</h3>
+
+  <div class="row">
+    {% for item in related_products %}
+
+    <div class="col-md-3">
+      <div class="card">
+        {% if item.images %}
+
+        <img
+          src="{{ url_for('static', filename=item.images[0].image_url) }}"
+          class="card-img-top"
+        />
+
+        {% endif %}
+
+        <div class="card-body">
+          <h5>{{ item.name }}</h5>
+
+          <p>₹{{ item.price }}</p>
+
+          <a
+            href="{{ url_for('products.detail', slug=item.slug) }}"
+            class="btn btn-primary btn-sm"
+          >
+            View
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+</div>
+
+{% block scripts %}
+
+<script>
+
+  const variants = {{ variants_data|tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/product.js') }}"></script>
+
+<script>
+  function changeImage(img) {
+    document.getElementById("main-image").src = img.src;
+  }
+</script>
+
+{% endblock %} {% endblock %}

@@ -1,0 +1,380 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}
+Invoice {{ order.order_number }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <!-- Header -->
+
+            <div class="row mb-5">
+
+                <div class="col-md-6">
+
+                    <h2 class="fw-bold">
+
+                        YOUR STORE NAME
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        123 Fashion Street
+
+                    </p>
+
+                    <p class="mb-0">
+
+                        Mumbai, Maharashtra
+
+                    </p>
+
+                    <p>
+
+                        support@yourstore.com
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <h1 class="fw-bold">
+
+                        INVOICE
+
+                    </h1>
+
+                    <p>
+
+                        <strong>
+
+                            Invoice #
+
+                        </strong>
+
+                        {{ order.order_number }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>
+
+                            Date
+
+                        </strong>
+
+                        {{ order.created_at.strftime("%d %b %Y") }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Customer -->
+
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+
+                    <h5>
+
+                        Customer
+
+                    </h5>
+
+                    <p>
+
+                        <strong>
+
+                            {{ order.user.full_name }}
+
+                        </strong>
+
+                        <br>
+
+                        {{ order.user.email }}
+
+                        <br>
+
+                        {{ order.user.phone }}
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h5>
+
+                        Shipping Address
+
+                    </h5>
+
+                    <p>
+
+                        {{ order.address.full_name }}
+
+                        <br>
+
+                        {{ order.address.address_line1 }}
+
+                        {% if order.address.address_line2 %}
+
+                        <br>
+
+                        {{ order.address.address_line2 }}
+
+                        {% endif %}
+
+                        <br>
+
+                        {{ order.address.city }}
+
+                        {{ order.address.state }}
+
+                        <br>
+
+                        {{ order.address.postal_code }}
+
+                        <br>
+
+                        {{ order.address.country }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Products -->
+
+            <table class="table table-bordered">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>
+
+                            Product
+
+                        </th>
+
+                        <th>
+
+                            SKU
+
+                        </th>
+
+                        <th class="text-end">
+
+                            Price
+
+                        </th>
+
+                        <th class="text-center">
+
+                            Qty
+
+                        </th>
+
+                        <th class="text-end">
+
+                            Total
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in order.items %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ item.product_name }}
+
+                        </td>
+
+                        <td>
+
+                            {{ item.product_sku }}
+
+                        </td>
+
+                        <td class="text-end">
+
+                            ₹{{ "%.2f"|format(item.unit_price) }}
+
+                        </td>
+
+                        <td class="text-center">
+
+                            {{ item.quantity }}
+
+                        </td>
+
+                        <td class="text-end">
+
+                            ₹{{ "%.2f"|format(item.total_price) }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <!-- Totals -->
+
+            <div class="row">
+
+                <div class="col-md-5 ms-auto">
+
+                    <table class="table">
+
+                        <tr>
+
+                            <th>
+
+                                Subtotal
+
+                            </th>
+
+                            <td class="text-end">
+
+                                ₹{{ "%.2f"|format(order.subtotal) }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Discount
+
+                            </th>
+
+                            <td class="text-end text-success">
+
+                                -₹{{ "%.2f"|format(order.discount_amount) }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>
+
+                                Shipping
+
+                            </th>
+
+                            <td class="text-end">
+
+                                ₹{{ "%.2f"|format(order.shipping_charge) }}
+
+                            </td>
+
+                        </tr>
+
+                        <tr class="fw-bold fs-5">
+
+                            <th>
+
+                                Grand Total
+
+                            </th>
+
+                            <td class="text-end">
+
+                                ₹{{ "%.2f"|format(order.total_amount) }}
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+
+                <p class="text-muted">
+
+                    Thank you for shopping with us.
+
+                </p>
+
+            </div>
+
+            <div class="text-end">
+
+                <button
+                    onclick="window.print()"
+                    class="btn btn-dark">
+
+                    Print Invoice
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+@media print{
+
+    .navbar,
+    .sidebar,
+    .btn,
+    footer{
+
+        display:none !important;
+
+    }
+
+    .card{
+
+        border:none;
+
+        box-shadow:none;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

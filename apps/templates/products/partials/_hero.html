@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero Preview — Atelier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,600;1,9..144,400&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#14130F;
+    --bone:#EDE7DA;
+    --brass:#B08D57;
+    --oxblood:#6E2A2A;
+    --white:#FFFFFF;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background:var(--white);
+    font-family:'Archivo', sans-serif;
+  }
+
+  /* ============ HERO ============ */
+
+  .hero-wrap{
+    position:relative;
+    background:var(--ink);
+  }
+
+  #heroCarousel{
+    display:grid;
+    grid-template-columns:38% 62%;
+    align-items:stretch;
+  }
+
+  .carousel-inner,
+  .carousel-item.active{
+    height:100%;
+  }
+
+  /* full grid takes over bootstrap's block flow */
+  #heroCarousel .carousel-inner{
+    grid-column:1 / -1;
+    grid-row:1;
+    display:block;
+  }
+
+  .slide-grid{
+    display:grid;
+    grid-template-columns:38% 62%;
+    min-height:640px;
+  }
+
+  /* ---- left ink panel ---- */
+
+  .hero-panel{
+    position:relative;
+    background:var(--ink);
+    color:var(--bone);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 4.5rem 0 5.5rem;
+    overflow:hidden;
+  }
+
+  .season-tag{
+    position:absolute;
+    left:1.4rem;
+    top:0;
+    bottom:0;
+    display:flex;
+    align-items:center;
+  }
+
+  .season-tag span{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font-family:'Space Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.3em;
+    color:var(--brass);
+    text-transform:uppercase;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin:0 0 1.1rem;
+  }
+
+  .hero-title{
+    font-family:'Fraunces', serif;
+    font-weight:340;
+    font-style:normal;
+    font-size:clamp(2.6rem, 4.2vw, 4.1rem);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    color:var(--bone);
+    margin:0 0 1.1rem;
+  }
+
+  .hero-title em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--brass);
+  }
+
+  .hero-copy{
+    font-size:.98rem;
+    line-height:1.6;
+    color:#c9c2b1;
+    max-width:26ch;
+    margin:0 0 2rem;
+  }
+
+  .hero-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    width:fit-content;
+    padding:.85rem 1.6rem;
+    background:transparent;
+    border:1px solid var(--brass);
+    color:var(--bone);
+    font-family:'Archivo', sans-serif;
+    font-size:.85rem;
+    font-weight:500;
+    letter-spacing:.03em;
+    text-decoration:none;
+    transition:background .25s ease, color .25s ease;
+  }
+
+  .hero-cta:hover{
+    background:var(--brass);
+    color:var(--ink);
+  }
+
+  .hero-cta svg{ width:15px; height:15px; transition:transform .25s ease; }
+  .hero-cta:hover svg{ transform:translateX(3px); }
+
+  /* giant index number seam */
+
+  .slide-index{
+    position:absolute;
+    right:-1.1rem;
+    bottom:-1.6rem;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:9rem;
+    line-height:.8;
+    color:var(--bone);
+    mix-blend-mode:difference;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  /* ---- right image ---- */
+
+  .hero-media{
+    position:relative;
+    overflow:hidden;
+    background:#000;
+  }
+
+  .hero-media img{
+    width:100%;
+    height:100%;
+    min-height:640px;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.94) contrast(1.03);
+  }
+
+  .hero-media::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, rgba(20,19,15,.55) 0%, rgba(20,19,15,0) 22%);
+  }
+
+  /* carousel item override */
+
+  .carousel-item{
+    transition:opacity 1.1s ease;
+  }
+
+  /* ---- marquee strip ---- */
+
+  .hero-marquee{
+    background:var(--brass);
+    color:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:1px solid rgba(0,0,0,.08);
+  }
+
+  .hero-marquee .track{
+    display:inline-block;
+    padding:.55rem 0;
+    font-family:'Space Mono', monospace;
+    font-size:.74rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    animation:scroll-marquee 26s linear infinite;
+  }
+
+  .hero-marquee .track span{ margin:0 2.2rem; }
+
+  @keyframes scroll-marquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---- custom index nav (replaces bootstrap indicators) ---- */
+
+  .hero-nav{
+    position:absolute;
+    left:5.5rem;
+    bottom:2.1rem;
+    display:flex;
+    gap:1.1rem;
+    z-index:5;
+  }
+
+  .hero-nav button{
+    background:none;
+    border:none;
+    padding:0;
+    font-family:'Space Mono', monospace;
+    font-size:.78rem;
+    letter-spacing:.05em;
+    color:#77746A;
+    cursor:pointer;
+    position:relative;
+    padding-bottom:.5rem;
+  }
+
+  .hero-nav button.active{ color:var(--bone); }
+
+  .hero-nav button.active::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:1px;
+    background:var(--brass);
+  }
+
+  /* ---- custom arrow controls ---- */
+
+  .hero-arrows{
+    position:absolute;
+    right:2rem;
+    bottom:2.1rem;
+    display:flex;
+    gap:.6rem;
+    z-index:5;
+  }
+
+  .hero-arrows button{
+    width:42px; height:42px;
+    border-radius:50%;
+    border:1px solid rgba(237,231,218,.4);
+    background:rgba(20,19,15,.35);
+    color:var(--bone);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:border-color .2s ease, background .2s ease;
+  }
+
+  .hero-arrows button:hover{
+    border-color:var(--brass);
+    background:rgba(20,19,15,.6);
+  }
+
+  .hero-arrows svg{ width:16px; height:16px; }
+
+  @media (max-width:900px){
+    .slide-grid{ grid-template-columns:1fr; }
+    .hero-panel{ padding:3.5rem 1.6rem 2.4rem 3rem; order:2; }
+    .hero-media img{ min-height:340px; }
+    .hero-media{ order:1; }
+    .season-tag{ display:none; }
+    .slide-index{ display:none; }
+    .hero-nav{ left:1.6rem; }
+    .hero-arrows{ right:1.2rem; bottom:auto; top:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero-wrap mb-5">
+
+  <!--
+    Django/Jinja note:
+    replace each data-src in .hero-media img with:
+    {{ url_for('static', filename='images/banner/bannerN.jpg') }}
+  -->
+
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="slide-grid">
+
+          <div class="hero-panel">
+            <div class="season-tag"><span>SS'26 Collection — Atelier</span></div>
+            <p class="eyebrow">01 / New arrivals</p>
+            <h1 class="hero-title">The summer<br><em>edit</em> is live</h1>
+            <p class="hero-copy">Lightweight tailoring cut for long days. Up to 50% off pieces from the current drop.</p>
+            <a href="#" class="hero-cta">
+              Shop the edit
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="slide-index">01</span>
+          </div>
+
+          <div class="hero-media">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1400&auto=format&fit=crop" alt="Summer collection lookbook">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="slide-grid">
+
+          <div class="hero-panel">
+            <div class="season-tag"><span>SS'26 Collection — Atelier</span></div>
+            <p class="eyebrow">02 / Menswear</p>
+            <h1 class="hero-title">Reserved<br>for <em>him</em></h1>
+            <p class="hero-copy">Structured jackets and unfussy denim, built from deadstock fabric in small batches.</p>
+            <a href="#" class="hero-cta">
+              Explore menswear
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="slide-index">02</span>
+          </div>
+
+          <div class="hero-media">
+            <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?q=80&w=1400&auto=format&fit=crop" alt="Menswear lookbook">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="slide-grid">
+
+          <div class="hero-panel">
+            <div class="season-tag"><span>SS'26 Collection — Atelier</span></div>
+            <p class="eyebrow">03 / Atelier selects</p>
+            <h1 class="hero-title">Premium,<br>in small <em>runs</em></h1>
+            <p class="hero-copy">Limited pieces, numbered and finished by hand. Once a size is gone, it's gone.</p>
+            <a href="#" class="hero-cta">
+              View atelier
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <span class="slide-index">03</span>
+          </div>
+
+          <div class="hero-media">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1400&auto=format&fit=crop" alt="Premium fashion lookbook">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="hero-nav">
+      <button data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active">01</button>
+      <button data-bs-target="#heroCarousel" data-bs-slide-to="1">02</button>
+      <button data-bs-target="#heroCarousel" data-bs-slide-to="2">03</button>
+    </div>
+
+    <div class="hero-arrows">
+      <button class="carousel-control-prev-c" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="carousel-control-next-c" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="hero-marquee">
+    <div class="track">
+      <span>New arrivals weekly</span>
+      <span>Free shipping over ₹2,999</span>
+      <span>SS'26 atelier collection</span>
+      <span>New arrivals weekly</span>
+      <span>Free shipping over ₹2,999</span>
+      <span>SS'26 atelier collection</span>
+    </div>
+  </div>
+
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  const carouselEl = document.getElementById('heroCarousel');
+  const navButtons = document.querySelectorAll('.hero-nav button');
+
+  carouselEl.addEventListener('slide.bs.carousel', (e) => {
+    navButtons.forEach(b => b.classList.remove('active'));
+    navButtons[e.to].classList.add('active');
+  });
+
+  navButtons.forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      bootstrap.Carousel.getOrCreateInstance(carouselEl).to(i);
+    });
+  });
+</script>
+
+</body>
+</html>

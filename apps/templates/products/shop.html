@@ -1,0 +1,129 @@
+{% extends "layouts/base.html" %} {% block title %}Shop{% endblock %} {% block
+content %}
+
+<div class="container py-5">
+  <h2 class="mb-4">Shop</h2>
+
+  <div class="row">
+    {% for product in products.items %}
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+      <div class="card h-100 shadow-sm">
+        {% if product.images %}
+
+        <img
+          src="{{ url_for('static', filename=product.images[0].image_url) }}"
+          class="card-img-top"
+    style="height:220px;object-fit:cover;"
+        />
+
+        {% else %}
+
+        <img
+          src="{{ url_for('static', filename='images/no-image.png') }}"
+          class="card-img-top product-image"
+        />
+
+        {% endif %}
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ product.name }}</h5>
+            <div class="d-flex align-items-center mb-2">
+              <div class="me-2">
+                {% for i in range(5) %} {% if i < product.average_rating|int %}
+
+                <i class="bi bi-star-fill text-warning"></i>
+
+                {% else %}
+
+                <i class="bi bi-star text-warning"></i>
+
+                {% endif %} {% endfor %}
+              </div>
+
+              <small class="text-muted">
+                {{ "%.1f"|format(product.average_rating) }} ({{
+                product.reviews|length }})
+              </small>
+            </div
+
+          <h6 class="text-primary mb-3">
+            {% if product.discount_price %}
+
+            <div>
+              <span class="fw-bold fs-5"> ₹{{ product.discount_price }} </span>
+
+              <span class="text-decoration-line-through text-muted">
+                ₹{{ product.price }}
+              </span>
+            </div>
+
+            {% else %}
+
+            <div>
+              <span class="fw-bold fs-5"> ₹{{ product.price }} </span>
+            </div>
+
+            {% endif %}
+          </h6>
+
+          <a
+            href="{{ url_for('products.product_detail', slug=product.slug) }}"
+            class="btn btn-primary mt-auto"
+          >
+            View Product
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% endfor %}
+  </div>
+
+  {% if products.pages > 1 %}
+
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if products.has_prev %}
+      <li class="page-item">
+        <a
+          class="page-link"
+          href="{{ url_for('products.shop', page=products.prev_num) }}"
+        >
+          Previous
+        </a>
+      </li>
+      {% endif %} {% for page_num in products.iter_pages() %} {% if page_num %}
+
+      <li class="page-item {% if page_num == products.page %}active{% endif %}">
+        <a
+          class="page-link"
+          href="{{ url_for('products.shop', page=page_num) }}"
+        >
+          {{ page_num }}
+        </a>
+      </li>
+
+      {% else %}
+
+      <li class="page-item disabled">
+        <span class="page-link">…</span>
+      </li>
+
+      {% endif %} {% endfor %} {% if products.has_next %}
+      <li class="page-item">
+        <a
+          class="page-link"
+          href="{{ url_for('products.shop', page=products.next_num) }}"
+        >
+          Next
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+
+  {% endif %}
+</div>
+
+{% endblock %}
